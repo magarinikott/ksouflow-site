@@ -14,8 +14,20 @@
       if (!previous || !next || !count) return;
 
       controls.hidden = slides.length < 2;
-      let active = Math.max(0, Math.min(slides.length - 1,
-        Math.round(gallery.scrollLeft / Math.max(1, gallery.clientWidth))));
+      const slideTarget = (slide) => {
+        const padding = Number.parseFloat(getComputedStyle(gallery).scrollPaddingLeft) || 0;
+        // Slides and galleries can have different offset parents.
+        const left = slide.getBoundingClientRect().left - gallery.getBoundingClientRect().left
+          + gallery.scrollLeft - gallery.clientLeft - padding;
+        return Math.max(0, Math.min(left, gallery.scrollWidth - gallery.clientWidth));
+      };
+
+      const closestSlide = () => slides.reduce((best, slide, index) => {
+        const distance = Math.abs(slideTarget(slide) - gallery.scrollLeft);
+        return distance < best.distance ? { index, distance } : best;
+      }, { index: 0, distance: Number.POSITIVE_INFINITY }).index;
+
+      let active = closestSlide();
 
       function update() {
         count.textContent = `${String(active + 1).padStart(2, '0')} / ${String(slides.length).padStart(2, '0')}`;
@@ -26,7 +38,7 @@
       function show(index, animate = true) {
         active = Math.max(0, Math.min(slides.length - 1, index));
         gallery.scrollTo({
-          left: active * gallery.clientWidth,
+          left: slideTarget(slides[active]),
           behavior: animate && !reducedMotion.matches ? 'smooth' : 'auto',
         });
         update();
@@ -45,8 +57,7 @@
         if (frame) return;
         frame = requestAnimationFrame(() => {
           frame = 0;
-          active = Math.max(0, Math.min(slides.length - 1,
-            Math.round(gallery.scrollLeft / Math.max(1, gallery.clientWidth))));
+          active = closestSlide();
           update();
         });
       }, { passive: true });
