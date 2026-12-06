@@ -1,3 +1,9 @@
+/* The swipe viewport clips wide shadows into a dark rectangle. */
+@media (max-width: 760px) {
+  .hero-gallery .phone-frame,
+  .hero-gallery .phone-frame:hover { box-shadow: none; }
+}
+
 @font-face {
   font-family: "KSOU Caveat";
   src: url("./assets/fonts/Caveat_500Medium.woff2") format("woff2");
