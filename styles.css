@@ -247,6 +247,17 @@ button, a { -webkit-tap-highlight-color: transparent; }
 .reading-gallery::-webkit-scrollbar { display: none; }
 .reading-slide { display: flex; flex: 0 0 100%; flex-direction: column; justify-content: center; width: 100%; margin: 0; scroll-snap-align: start; }
 .day-card-shot { width: min(100%, 390px); justify-self: center; }
+.day-card-shot .screenshot-link { position: relative; max-height: 660px; }
+.day-card-shot .screenshot-link::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  height: 105px;
+  background: linear-gradient(transparent, var(--bg-deep));
+  pointer-events: none;
+}
 
 .steps { position: relative; }
 .steps::before,
