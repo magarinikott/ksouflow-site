@@ -30,6 +30,7 @@
     <link rel="alternate" hreflang="x-default" href="https://ksouflow.tech/" />
     <link rel="stylesheet" href="./fonts.css" />
     <link rel="stylesheet" href="./styles.css?v=20261204-real-screens" />
+    <script src="./gallery.js" defer></script>
   </head>
   <body>
     <div class="site-shell">
@@ -67,7 +68,7 @@
             <div class="orbit orbit-two" aria-hidden="true"></div>
             <figure class="hero-shot">
               <a class="screenshot-link" href="./assets/app-home-real.png" target="_blank" rel="noopener" aria-label="Открыть главный экран KSOU FLOW в полном размере">
-                <img src="./assets/app-home-real.png" width="1080" height="2160" alt="Главный экран приложения KSOU FLOW с приветствием Екатерины, балансом и картой дня" fetchpriority="high" decoding="async" />
+                <img src="./assets/app-home-real.png" width="1080" height="2045" alt="Главный экран приложения KSOU FLOW с приветствием Екатерины, балансом и картой дня" fetchpriority="high" decoding="async" />
               </a>
               <figcaption>главный экран приложения <span aria-hidden="true">↗</span></figcaption>
             </figure>
@@ -108,13 +109,39 @@
             <p class="eyebrow">внутри приложения</p>
             <h2>вопрос, карты и&nbsp;ваш ответ</h2>
             <p>Расклад сохраняется в истории. К нему можно вернуться, когда захочется взглянуть на ситуацию ещё раз.</p>
-            <a class="text-link" href="./assets/app-reading-real.png" target="_blank" rel="noopener">посмотреть экран целиком <span aria-hidden="true">↗</span></a>
+            <div class="gallery-controls" data-gallery-controls>
+              <button class="gallery-arrow" type="button" data-gallery-prev aria-label="Предыдущий расклад" aria-controls="reading-gallery">←</button>
+              <span class="gallery-count" data-gallery-count aria-live="polite">01 / 02</span>
+              <button class="gallery-arrow" type="button" data-gallery-next aria-label="Следующий расклад" aria-controls="reading-gallery">→</button>
+            </div>
           </div>
-          <figure class="reading-shot">
-            <a class="screenshot-link" href="./assets/app-reading-real.png" target="_blank" rel="noopener" aria-label="Открыть экран расклада KSOU FLOW в полном размере">
-              <img src="./assets/app-reading-real.png" width="1080" height="2160" alt="Настоящий экран расклада KSOU FLOW: вопрос, карты и интерпретация" loading="lazy" decoding="async" />
+          <div class="reading-gallery" id="reading-gallery" data-reading-gallery tabindex="0" aria-label="Примеры раскладов; листайте в стороны">
+            <figure class="reading-shot reading-slide">
+              <a class="screenshot-link" href="./assets/app-reading-real.png" target="_blank" rel="noopener" aria-label="Открыть расклад о рабочих задачах в полном размере">
+                <img src="./assets/app-reading-real.png" width="1080" height="2045" alt="Расклад о рабочих задачах: вопрос, три карты и начало интерпретации" loading="lazy" decoding="async" />
+              </a>
+              <figcaption>рабочие задачи <span aria-hidden="true">↗</span></figcaption>
+            </figure>
+            <figure class="reading-shot reading-slide">
+              <a class="screenshot-link" href="./assets/app-reading-new-acquaintance-full.png" target="_blank" rel="noopener" aria-label="Открыть полный текст расклада о новом знакомом">
+                <img src="./assets/app-reading-new-acquaintance-full.png" width="2160" height="2772" alt="Вопрос о новом знакомом, три карты и полный текст трактовки" loading="lazy" decoding="async" />
+              </a>
+              <figcaption>новый знакомый · полный текст <span aria-hidden="true">↗</span></figcaption>
+            </figure>
+          </div>
+        </section>
+
+        <section class="section product-glimpse day-card-glimpse" id="daily-card">
+          <div class="product-glimpse-copy">
+            <p class="eyebrow">пример Premium</p>
+            <h2>одна карта.<br />больше смысла.</h2>
+            <p>В Premium — связное значение карты и один небольшой шаг на день. Здесь — полный пример для карты «Сердце».</p>
+          </div>
+          <figure class="reading-shot day-card-shot">
+            <a class="screenshot-link" href="/assets/app-day-card-heart-premium.png" target="_blank" rel="noopener" aria-label="Открыть полный пример карты дня Сердце для Premium">
+              <img src="/assets/app-day-card-heart-premium.png" width="2160" height="2320" alt="Пример карты дня Premium: Сердце, полное значение и совет на день" loading="lazy" decoding="async" />
             </a>
-            <figcaption>экран расклада <span aria-hidden="true">↗</span></figcaption>
+            <figcaption>сердце · пример, оформленный для сайта <span aria-hidden="true">↗</span></figcaption>
           </figure>
         </section>
 
