@@ -28,8 +28,8 @@
     <link rel="alternate" hreflang="en" href="https://ksouflow.tech/index-en.html" />
     <link rel="alternate" hreflang="x-default" href="https://ksouflow.tech/" />
     <link rel="stylesheet" href="./fonts.css" />
-    <link rel="stylesheet" href="./styles.css?v=20261204-real-screens" />
-    <script src="./gallery.js" defer></script>
+    <link rel="stylesheet" href="./styles.css?v=20261206-journey" />
+    <script src="./gallery.js?v=20261206-journey" defer></script>
   </head>
   <body>
     <div class="site-shell">
@@ -59,18 +59,43 @@
               <a class="button" href="#how">how it works</a>
               <a class="text-link" href="./support-en.html">contact support <span>↗</span></a>
             </div>
-            <p class="microcopy">entertainment app · not a prediction</p>
+            <p class="microcopy">entertainment app · possible scenarios, not guarantees</p>
           </div>
 
           <div class="hero-visual">
             <div class="orbit orbit-one" aria-hidden="true"></div>
             <div class="orbit orbit-two" aria-hidden="true"></div>
-            <figure class="hero-shot">
-              <a class="screenshot-link" href="./assets/app-home-real.png" target="_blank" rel="noopener" aria-label="Open the full-size KSOU FLOW home screen">
-                <img src="./assets/app-home-real.png" width="1080" height="2045" alt="Real KSOU FLOW home screen in Russian, greeting Ekaterina and showing the daily card" fetchpriority="high" decoding="async" />
-              </a>
-              <figcaption>real app home screen, in Russian <span aria-hidden="true">↗</span></figcaption>
-            </figure>
+            <div class="hero-gallery" id="hero-gallery" data-carousel tabindex="0" aria-label="Four app screens in Russian; swipe sideways">
+              <figure class="hero-shot hero-slide">
+                <a class="screenshot-link" href="./assets/app-home-real.png" target="_blank" rel="noopener" aria-label="Open the full-size KSOU FLOW home screen">
+                  <img src="./assets/app-home-real.png" width="1080" height="2045" alt="Russian home screen: greeting Ekaterina, question balance and the Rider daily card" fetchpriority="high" decoding="async" />
+                </a>
+                <figcaption>01 · home · Russian screen <span aria-hidden="true">↗</span></figcaption>
+              </figure>
+              <figure class="hero-shot hero-slide" id="daily-card">
+                <a class="screenshot-link" href="./assets/app-day-card-heart-premium.png" target="_blank" rel="noopener" aria-label="Open the full Heart daily-card example">
+                  <img src="./assets/app-day-card-heart-premium.png" width="1080" height="2600" alt="Russian Heart daily-card example with two meaning paragraphs and advice" loading="lazy" decoding="async" />
+                </a>
+                <figcaption>02 · daily card · Russian example <span aria-hidden="true">↗</span></figcaption>
+              </figure>
+              <figure class="hero-shot hero-slide">
+                <a class="screenshot-link" href="./assets/app-ask-real.png" target="_blank" rel="noopener" aria-label="Open the full-size Ask a Question screen">
+                  <img src="./assets/app-ask-real.png" width="1080" height="2080" alt="Russian Ask a Question screen in KSOU FLOW" loading="lazy" decoding="async" />
+                </a>
+                <figcaption>03 · ask a question · Russian screen <span aria-hidden="true">↗</span></figcaption>
+              </figure>
+              <figure class="hero-shot hero-slide">
+                <a class="screenshot-link" href="./assets/app-history-real.png" target="_blank" rel="noopener" aria-label="Open the full-size reading history screen">
+                  <img src="./assets/app-history-real.png" width="1080" height="2080" alt="Russian reading history screen in KSOU FLOW" loading="lazy" decoding="async" />
+                </a>
+                <figcaption>04 · history · Russian screen <span aria-hidden="true">↗</span></figcaption>
+              </figure>
+            </div>
+            <div class="gallery-controls hero-controls" data-carousel-controls data-for="hero-gallery" hidden>
+              <button class="gallery-arrow" type="button" data-carousel-prev aria-label="Previous app screen" aria-controls="hero-gallery">←</button>
+              <span class="gallery-count" data-carousel-count aria-live="polite">01 / 04</span>
+              <button class="gallery-arrow" type="button" data-carousel-next aria-label="Next app screen" aria-controls="hero-gallery">→</button>
+            </div>
           </div>
         </section>
 
@@ -107,14 +132,14 @@
           <div class="product-glimpse-copy">
             <p class="eyebrow">inside the app</p>
             <h2>your question, cards and reading</h2>
-            <p>Your reading stays in your history, so you can return to it whenever you want another look.</p>
-            <div class="gallery-controls" data-gallery-controls>
-              <button class="gallery-arrow" type="button" data-gallery-prev aria-label="Previous reading" aria-controls="reading-gallery">←</button>
-              <span class="gallery-count" data-gallery-count aria-live="polite">01 / 02</span>
-              <button class="gallery-arrow" type="button" data-gallery-next aria-label="Next reading" aria-controls="reading-gallery">→</button>
+            <p>See the answer in the app: your question, the cards drawn and their connected interpretation.</p>
+            <div class="gallery-controls" data-carousel-controls data-for="reading-gallery" hidden>
+              <button class="gallery-arrow" type="button" data-carousel-prev aria-label="Previous reading" aria-controls="reading-gallery">←</button>
+              <span class="gallery-count" data-carousel-count aria-live="polite">01 / 02</span>
+              <button class="gallery-arrow" type="button" data-carousel-next aria-label="Next reading" aria-controls="reading-gallery">→</button>
             </div>
           </div>
-          <div class="reading-gallery" id="reading-gallery" data-reading-gallery tabindex="0" aria-label="Reading examples in Russian; swipe sideways">
+          <div class="reading-gallery" id="reading-gallery" data-carousel tabindex="0" aria-label="Reading examples from the app in Russian; swipe sideways">
             <figure class="reading-shot reading-slide">
               <a class="screenshot-link" href="./assets/app-reading-real.png" target="_blank" rel="noopener" aria-label="Open the full-size reading about work priorities">
                 <img src="./assets/app-reading-real.png" width="1080" height="2045" alt="Russian reading about work priorities, with a question, three cards and the beginning of an interpretation" loading="lazy" decoding="async" />
@@ -122,26 +147,12 @@
               <figcaption>work priorities · Russian screen <span aria-hidden="true">↗</span></figcaption>
             </figure>
             <figure class="reading-shot reading-slide">
-              <a class="screenshot-link" href="./assets/app-reading-new-acquaintance-full.png" target="_blank" rel="noopener" aria-label="Open the full reading about a new acquaintance">
-                <img src="./assets/app-reading-new-acquaintance-full.png" width="2160" height="2772" alt="A question about a new acquaintance, three cards and the complete reading in Russian" loading="lazy" decoding="async" />
+              <a class="screenshot-link" href="./assets/app-reading-new-acquaintance-real.png" target="_blank" rel="noopener" aria-label="Open the full-size Russian reading about a new acquaintance">
+                <img src="./assets/app-reading-new-acquaintance-real.png" width="1080" height="1990" alt="Russian reading about a new acquaintance, with a question, three cards and the beginning of the answer" loading="lazy" decoding="async" />
               </a>
-              <figcaption>new acquaintance · full reading in Russian <span aria-hidden="true">↗</span></figcaption>
+              <figcaption>new acquaintance · start of answer · Russian screen <span aria-hidden="true">↗</span></figcaption>
             </figure>
           </div>
-        </section>
-
-        <section class="section product-glimpse day-card-glimpse" id="daily-card">
-          <div class="product-glimpse-copy">
-            <p class="eyebrow">Premium example</p>
-            <h2>one card.<br />more to reflect on.</h2>
-            <p>Premium gives each daily card a connected interpretation and one small step to try. Here is the full Heart example in Russian.</p>
-          </div>
-          <figure class="reading-shot day-card-shot">
-            <a class="screenshot-link" href="/assets/app-day-card-heart-premium.png" target="_blank" rel="noopener" aria-label="Open the full Russian-language Premium Heart daily-card example">
-              <img src="/assets/app-day-card-heart-premium.png" width="1080" height="2600" alt="Russian-language Premium Heart daily-card screen example with its full interpretation and advice" loading="lazy" decoding="async" />
-            </a>
-            <figcaption>heart · open the full example <span aria-hidden="true">↗</span></figcaption>
-          </figure>
         </section>
 
         <section class="section features" id="features">
@@ -196,6 +207,12 @@
               tension, and make room for your own decision.
             </p>
           </div>
+          <figure class="reading-shot philosophy-shot">
+            <a class="screenshot-link" href="./assets/app-reading-new-acquaintance-full.png" target="_blank" rel="noopener" aria-label="Open a full reading example about a new acquaintance">
+              <img src="./assets/app-reading-new-acquaintance-full.png" width="2160" height="2772" alt="Full Russian reading example about a new acquaintance, in the format of a saved image" loading="lazy" decoding="async" />
+            </a>
+            <figcaption>full reading example · open image <span aria-hidden="true">↗</span></figcaption>
+          </figure>
         </section>
 
         <section class="section faq" id="faq">
@@ -205,11 +222,11 @@
           </div>
           <div class="faq-list">
             <details>
-              <summary>does it predict the future?</summary>
+              <summary>can a reading show the future?</summary>
               <p>
-                no. KSOU FLOW is an entertainment app offering symbolic readings.
-                Interpretations may provide another perspective, but they are not
-                predictions or instructions for action.
+                a reading may suggest a specific possible scenario based on the cards.
+                It is not certain knowledge of the future or a guarantee that events will happen.
+                Do not base consequential decisions on a reading alone.
               </p>
             </details>
             <details>
