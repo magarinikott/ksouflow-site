@@ -12,6 +12,101 @@
   font-display: swap;
 }
 
+/* Reuse the native app mark and the existing Cormorant wordmark. */
+.brand-mark { display: block; flex: 0 0 auto; height: auto; }
+.topbar .brand--header {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  white-space: nowrap;
+}
+.brand--header .brand-mark { width: 34px; }
+.launch-note .brand--launch {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 9px;
+  margin: 0 auto clamp(23px, 3vw, 32px);
+  font-size: clamp(1.75rem, 3vw, 2.35rem);
+}
+.brand--launch .brand-mark { width: clamp(72px, 8vw, 94px); }
+.launch-note .launch-support {
+  display: inline-block;
+  margin-top: 18px;
+  padding-block: 11px;
+  color: var(--text-soft);
+  font-size: .9rem;
+  text-decoration: underline;
+  text-underline-offset: .22em;
+}
+.launch-note .launch-support:hover { color: var(--gold-soft); }
+
+@media (max-width: 480px) {
+  .site-shell > .topbar { gap: 10px; }
+  .topbar .brand--header { gap: 5px; font-size: 1.1rem; }
+  .brand--header .brand-mark { width: 29px; }
+}
+
+/* These screenshots are examples, not a second hero. */
+.product-glimpse { padding-block: clamp(60px, 7vw, 96px); }
+.product-glimpse > .reading-gallery { width: min(100%, 300px); }
+.gallery-status {
+  display: grid;
+  min-width: 8rem;
+  max-width: 12rem;
+  justify-items: center;
+  gap: 3px;
+}
+.gallery-topic { color: var(--gold-soft); font-size: .78rem; line-height: 1.35; text-align: center; }
+.reading-shot figcaption [data-carousel-slide-topic] { color: inherit; }
+.product-glimpse-copy > p.reading-context {
+  margin: 19px 0 0;
+  color: var(--text-muted);
+  font-size: .78rem;
+}
+@media (max-width: 760px) {
+  .product-glimpse { gap: 28px; }
+  .product-glimpse > .reading-gallery { width: min(100%, 78vw, 280px); }
+}
+
+/* Show the entire Gallery-style image; keep a readable transcript below it. */
+.full-reading-gallery .full-reading-slide { justify-content: flex-start; }
+.full-reading-slide {
+  padding: 20px 16px 0;
+  border-top: 1px solid var(--border);
+}
+.full-reading-image-link { display: block; width: 100%; color: var(--gold-soft); }
+.full-reading-image-window {
+  display: block;
+  width: 100%;
+  overflow: hidden;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+}
+.full-reading-image-window img { display: block; width: 100%; height: auto; }
+.full-reading-details { margin: 16px 16px 0; }
+.full-reading-details details {
+  padding-top: 12px;
+  border-top: 1px solid var(--border);
+}
+.full-reading-details summary {
+  padding: 9px 0;
+  color: var(--gold-soft);
+  font-size: .9rem;
+  cursor: pointer;
+}
+.full-reading-details summary:focus-visible,
+.full-reading-image-link:focus-visible,
+.launch-support:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 4px;
+}
+.full-reading-transcript { padding: 5px 0; }
+.full-reading-transcript p { font-size: .89rem; }
+.full-reading-transcript h4 { color: var(--gold-soft); font-size: .88rem; margin: 18px 0 0; }
+.full-reading-language { margin: 10px 0; font-size: .79rem; }
+
 /* A single editorial spread: example question, still life, then four open steps. */
 .steps-story { isolation: isolate; }
 .steps-story::after {
@@ -142,8 +237,7 @@
   border-bottom-color: var(--gold);
 }
 .feature-deck [role="tab"]:hover { color: var(--text); }
-.feature-deck [role="tab"]:focus-visible,
-.feature-deck .flow-reading-link:focus-visible {
+.feature-deck [role="tab"]:focus-visible {
   outline: 2px solid var(--gold);
   outline-offset: 3px;
 }
@@ -184,12 +278,26 @@
   width: min(89%, 253px);
   transform: rotate(5deg);
 }
-.feature-deck .flow-reading-link {
-  display: block;
-  width: min(100%, 358px);
-  border-radius: 14px;
+.feature-deck .flow-card-fan {
+  position: relative;
+  isolation: isolate;
+  width: min(100%, 404px);
+  aspect-ratio: 4 / 3;
+  margin: 0;
+  padding: 0;
+  list-style: none;
 }
-.feature-deck .flow-reading-link img { width: 100%; }
+.feature-deck .flow-card-fan > li {
+  position: absolute;
+  top: 51%;
+  left: 50%;
+  width: 36%;
+  transform: translate(-50%, -50%) translateX(var(--card-offset, 0%)) rotate(var(--card-angle, 0deg));
+}
+.feature-deck .flow-card-fan > li:first-child { --card-offset: -66%; --card-angle: -12deg; }
+.feature-deck .flow-card-fan > li:nth-child(2) { --card-offset: 66%; --card-angle: 12deg; }
+.feature-deck .flow-card-fan > li:last-child { z-index: 1; top: 45%; }
+.feature-deck .flow-card-fan img { width: 100%; border-radius: 6%; }
 .feature-deck figcaption {
   color: var(--feature-copy);
   font-size: 12px;
@@ -228,16 +336,20 @@
   box-shadow: none;
 }
 .feature-deck .flow-crop-list { --feature-crop-height: 2027; }
-.feature-deck .flow-crop-result { --feature-crop-height: 1995; }
+.feature-deck .flow-crop-result { --feature-crop-height: 2065; }
 /* The app screenshot was captured after scrolling. Conceal only the clipped
    duplicate below the original heading, retaining the question/cards/text. */
 .feature-deck .flow-crop-result::after {
   content: "";
   position: absolute;
-  inset: 6.55% 0 auto;
-  height: 2.45%;
+  inset: 6.32% 0 auto;
+  height: 2.37%;
   background: #19070f;
   pointer-events: none;
+}
+.feature-deck .flow-history-flow--examples {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(12px, 2vw, 24px);
 }
 .feature-deck .flow-history-arrow {
   align-self: center;
@@ -257,7 +369,7 @@
   .feature-deck .flow-copy { padding: 21px 0 22px; }
   .feature-deck .flow-visual { grid-area: 4 / 1; }
   .feature-deck .flow-star img { width: min(65%, 218px); }
-  .feature-deck .flow-reading-link { width: min(100%, 330px); }
+  .feature-deck .flow-card-fan { width: min(100%, 330px); }
   .feature-deck .flow-history-crop { border-radius: 12px; }
   .feature-deck .flow-history-step figcaption { margin-top: 10px; }
   .feature-deck .flow-history-arrow { font-size: 17px; }
@@ -273,4 +385,5 @@
     margin: 1px 0;
     transform: rotate(90deg);
   }
+  .feature-deck .flow-history-flow--examples { gap: 14px; }
 }

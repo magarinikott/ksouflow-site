@@ -12,6 +12,12 @@
       const next = controls.querySelector('[data-carousel-next]');
       const count = controls.querySelector('[data-carousel-count]');
       if (!previous || !next || !count) return;
+      const topic = controls.querySelector('[data-carousel-topic]');
+      const panels = [...(gallery.parentElement.querySelector('[data-carousel-details]')?.children || [])];
+      const topics = topic ? slides.map((slide) => {
+        const label = slide.querySelector('[data-carousel-slide-topic]') || slide.querySelector('figcaption');
+        return label ? label.textContent.trim().replace(/\s*↗$/, '') : '';
+      }) : [];
 
       controls.hidden = slides.length < 2;
       const slideTarget = (slide) => {
@@ -30,7 +36,10 @@
       let active = closestSlide();
 
       function update() {
-        count.textContent = `${String(active + 1).padStart(2, '0')} / ${String(slides.length).padStart(2, '0')}`;
+        const position = `${String(active + 1).padStart(2, '0')} / ${String(slides.length).padStart(2, '0')}`;
+        if (count.textContent !== position) count.textContent = position;
+        if (topic && topic.textContent !== topics[active]) topic.textContent = topics[active];
+        panels.forEach((panel, index) => { panel.hidden = index !== active; });
         previous.disabled = active === 0;
         next.disabled = active === slides.length - 1;
       }

@@ -142,6 +142,11 @@ button, a { -webkit-tap-highlight-color: transparent; }
 .text-link:focus-visible,
 .nav a:focus-visible,
 .nav-action:focus-visible,
+.language-link:focus-visible,
+.legal-nav a:focus-visible,
+.legal-page a:focus-visible,
+.faq-list details p a:focus-visible,
+.topbar .brand:focus-visible,
 .gallery-arrow:focus-visible,
 .hero-gallery:focus-visible,
 .reading-gallery:focus-visible,
@@ -457,6 +462,17 @@ button, a { -webkit-tap-highlight-color: transparent; }
 .legal-page li { margin-bottom: 8px; }
 .legal-page strong { color: var(--text); }
 .legal-action { padding-top: 8px; }
+.faq-list details p a,
+.legal-page p a:not(.button),
+.legal-page li a:not(.button) {
+  color: var(--text);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.18em;
+}
+.faq-list details p a:hover,
+.legal-page p a:not(.button):hover,
+.legal-page li a:not(.button):hover { color: var(--gold); }
 
 .desktop-only { display: inline-flex; }
 
@@ -478,7 +494,28 @@ button, a { -webkit-tap-highlight-color: transparent; }
 
 @media (max-width: 760px) {
   .topbar { height: 76px; }
-  .nav { display: none; }
+  .site-shell > header.topbar {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas: "brand actions" "nav nav";
+    height: auto;
+    padding: 12px 0 4px;
+    gap: 0 12px;
+  }
+  .site-shell > .topbar .brand { grid-area: brand; justify-self: start; }
+  .site-shell > .topbar .header-actions { grid-area: actions; }
+  .site-shell > .topbar .nav {
+    grid-area: nav;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    column-gap: 12px;
+    row-gap: 0;
+  }
+  .site-shell > .topbar .nav a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
   .desktop-only { display: none; }
   .section { padding: 84px 0; }
   .hero { grid-template-columns: 1fr; min-height: auto; padding-top: 68px; gap: 42px; }
@@ -502,6 +539,22 @@ button, a { -webkit-tap-highlight-color: transparent; }
 
 @media (max-width: 480px) {
   :root { --container: calc(100vw - 32px); }
+  .site-shell > .topbar .header-actions { gap: 8px; }
+  .site-shell > .topbar .nav-action { padding-inline: 12px; }
+  .legal-topbar {
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: flex-start;
+    height: auto;
+    padding: 16px 0 2px;
+    gap: 2px;
+  }
+  .legal-nav {
+    flex-wrap: wrap;
+    width: 100%;
+    gap: 0 12px;
+  }
+  .legal-nav a { display: inline-flex; align-items: center; min-height: 40px; }
   .hero { padding-top: 56px; }
   .hero h1 { font-size: clamp(3rem, 15vw, 4.1rem); }
   .cta-row { align-items: flex-start; flex-direction: column; gap: 18px; }
