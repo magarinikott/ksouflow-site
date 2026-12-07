@@ -278,26 +278,6 @@
   width: min(89%, 253px);
   transform: rotate(5deg);
 }
-.feature-deck .flow-card-fan {
-  position: relative;
-  isolation: isolate;
-  width: min(100%, 404px);
-  aspect-ratio: 4 / 3;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-.feature-deck .flow-card-fan > li {
-  position: absolute;
-  top: 51%;
-  left: 50%;
-  width: 36%;
-  transform: translate(-50%, -50%) translateX(var(--card-offset, 0%)) rotate(var(--card-angle, 0deg));
-}
-.feature-deck .flow-card-fan > li:first-child { --card-offset: -66%; --card-angle: -12deg; }
-.feature-deck .flow-card-fan > li:nth-child(2) { --card-offset: 66%; --card-angle: 12deg; }
-.feature-deck .flow-card-fan > li:last-child { z-index: 1; top: 45%; }
-.feature-deck .flow-card-fan img { width: 100%; border-radius: 6%; }
 .feature-deck figcaption {
   color: var(--feature-copy);
   font-size: 12px;
@@ -309,16 +289,17 @@
 
 .feature-deck .flow-history-flow {
   width: 100%;
-  max-width: 515px;
+  max-width: 418px;
   justify-self: center;
-  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   align-items: start;
   justify-items: stretch;
-  gap: clamp(6px, 1.15vw, 16px);
+  gap: clamp(10px, 2.5vw, 18px);
 }
 .feature-deck .flow-history-step { margin: 0; min-width: 0; }
-.feature-deck .flow-history-step figcaption { margin-top: 13px; text-align: left; }
+.feature-deck .flow-history-step figcaption { margin-top: 11px; text-align: left; }
 .feature-deck .flow-history-crop {
+  display: block;
   position: relative;
   overflow: hidden;
   aspect-ratio: 1080 / var(--feature-crop-height);
@@ -326,6 +307,11 @@
   border-radius: 16px;
   background: #19070f;
   box-shadow: 0 16px 36px #0a02086b;
+}
+.feature-deck .flow-history-crop:hover { border-color: var(--gold); }
+.feature-deck .flow-history-crop:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 3px;
 }
 .feature-deck .flow-history-crop img {
   position: absolute;
@@ -347,15 +333,13 @@
   background: #19070f;
   pointer-events: none;
 }
-.feature-deck .flow-history-flow--examples {
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: clamp(12px, 2vw, 24px);
+/* The reading stays in the same slot while History reveals the question list. */
+@keyframes flow-list-enter {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
 }
-.feature-deck .flow-history-arrow {
-  align-self: center;
-  margin-bottom: 28px;
-  color: var(--gold);
-  font-size: 21px;
+@media (prefers-reduced-motion: no-preference) {
+  .feature-deck .flow-history-step--list { animation: flow-list-enter 240ms ease-out both; }
 }
 @media (max-width: 720px) {
   .feature-deck {
@@ -369,21 +353,7 @@
   .feature-deck .flow-copy { padding: 21px 0 22px; }
   .feature-deck .flow-visual { grid-area: 4 / 1; }
   .feature-deck .flow-star img { width: min(65%, 218px); }
-  .feature-deck .flow-card-fan { width: min(100%, 330px); }
+  .feature-deck .flow-history-flow { max-width: 368px; }
   .feature-deck .flow-history-crop { border-radius: 12px; }
   .feature-deck .flow-history-step figcaption { margin-top: 10px; }
-  .feature-deck .flow-history-arrow { font-size: 17px; }
-}
-@media (max-width: 430px) {
-  .feature-deck .flow-history-flow {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 6px;
-    max-width: 252px;
-  }
-  .feature-deck .flow-history-arrow {
-    justify-self: center;
-    margin: 1px 0;
-    transform: rotate(90deg);
-  }
-  .feature-deck .flow-history-flow--examples { gap: 14px; }
 }
