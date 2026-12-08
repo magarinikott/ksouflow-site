@@ -34,6 +34,26 @@
       }, { index: 0, distance: Number.POSITIVE_INFINITY }).index;
 
       let active = closestSlide();
+      let manualScrollStart = null;
+      let manualScrollTimer = 0;
+      let manualScrollMethod = 'swipe';
+
+      function reportBrowse(from, to, method) {
+        if (from === to) return;
+        window.dispatchEvent(new CustomEvent('ksou:gallery-browse', {
+          detail: { gallery: gallery.id, method },
+        }));
+      }
+
+      function finishManualScroll(method) {
+        clearTimeout(manualScrollTimer);
+        manualScrollTimer = window.setTimeout(() => {
+          if (manualScrollStart === null) return;
+          const destination = closestSlide();
+          reportBrowse(manualScrollStart, destination, method);
+          manualScrollStart = null;
+        }, 220);
+      }
 
       function update() {
         const position = `${String(active + 1).padStart(2, '0')} / ${String(slides.length).padStart(2, '0')}`;
@@ -44,22 +64,35 @@
         next.disabled = active === slides.length - 1;
       }
 
-      function show(index, animate = true) {
+      function show(index, animate = true, method = null) {
+        const from = active;
         active = Math.max(0, Math.min(slides.length - 1, index));
         gallery.scrollTo({
           left: slideTarget(slides[active]),
           behavior: animate && !reducedMotion.matches ? 'smooth' : 'auto',
         });
         update();
+        if (method) reportBrowse(from, active, method);
       }
 
-      previous.addEventListener('click', () => show(active - 1));
-      next.addEventListener('click', () => show(active + 1));
+      previous.addEventListener('click', () => show(active - 1, true, 'button'));
+      next.addEventListener('click', () => show(active + 1, true, 'button'));
       gallery.addEventListener('keydown', (event) => {
         if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
         event.preventDefault();
-        show(active + (event.key === 'ArrowRight' ? 1 : -1));
+        show(active + (event.key === 'ArrowRight' ? 1 : -1), true, 'keyboard');
       });
+
+      gallery.addEventListener('touchstart', () => {
+        manualScrollStart = closestSlide();
+        manualScrollMethod = 'swipe';
+      }, { passive: true });
+      gallery.addEventListener('touchend', () => finishManualScroll(manualScrollMethod), { passive: true });
+      gallery.addEventListener('wheel', () => {
+        if (manualScrollStart === null) manualScrollStart = closestSlide();
+        manualScrollMethod = 'wheel';
+        finishManualScroll(manualScrollMethod);
+      }, { passive: true });
 
       let frame = 0;
       gallery.addEventListener('scroll', () => {
@@ -68,6 +101,7 @@
           frame = 0;
           active = closestSlide();
           update();
+          if (manualScrollStart !== null) finishManualScroll(manualScrollMethod);
         });
       }, { passive: true });
 

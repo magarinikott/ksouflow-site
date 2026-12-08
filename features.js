@@ -6,6 +6,7 @@
   if (!tabs.length || panels.some(panel => !panel)) return;
 
   function select(index, focus = false) {
+    const changed = tabs[index].getAttribute('aria-selected') !== 'true';
     tabs.forEach((tab, i) => {
       const active = i === index;
       tab.setAttribute('aria-selected', String(active));
@@ -13,6 +14,9 @@
       panels[i].hidden = !active;
     });
     if (focus) tabs[index].focus();
+    if (changed) window.dispatchEvent(new CustomEvent('ksou:feature-tab', {
+      detail: { tab: tabs[index].id },
+    }));
   }
 
   tabs.forEach((tab, index) => {

@@ -1,0 +1,51 @@
+.analytics-banner[hidden] { display: none; }
+.analytics-banner {
+  position: fixed;
+  z-index: 1000;
+  inset: auto 16px 16px;
+  max-width: 680px;
+  margin-inline: auto;
+  padding: 17px 19px;
+  display: flex;
+  gap: 18px;
+  align-items: center;
+  border: 1px solid #70475a;
+  border-radius: 15px;
+  background: #190b16;
+  color: #f1e8ed;
+  box-shadow: 0 16px 46px #080308a8;
+  font: 14px/1.45 Arial, sans-serif;
+}
+.analytics-banner p { margin: 0; }
+.analytics-banner a { color: #f0c5d2; text-decoration: underline; }
+.analytics-banner-actions { display: flex; gap: 8px; flex: none; }
+.analytics-banner-actions button {
+  border: 1px solid #b994a8;
+  border-radius: 999px;
+  background: transparent;
+  color: #f1e8ed;
+  padding: 9px 12px;
+  font: inherit;
+  cursor: pointer;
+}
+.analytics-banner-actions button[data-analytics-choice="yes"] {
+  background: #f1e8ed;
+  color: #190b16;
+}
+.analytics-banner-actions button:focus-visible, .analytics-settings:focus-visible {
+  outline: 2px solid #f0c5d2;
+  outline-offset: 3px;
+}
+.analytics-settings {
+  border: 0;
+  padding: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-decoration: underline;
+  cursor: pointer;
+}
+@media (max-width: 600px) {
+  .analytics-banner { display: block; padding: 15px; }
+  .analytics-banner-actions { margin-top: 13px; flex-wrap: wrap; }
+}
