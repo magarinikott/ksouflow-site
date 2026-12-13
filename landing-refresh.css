@@ -357,3 +357,30 @@
   .feature-deck .flow-history-crop { border-radius: 12px; }
   .feature-deck .flow-history-step figcaption { margin-top: 10px; }
 }
+
+/* The waitlist is the primary action; the explanation is still one tap away. */
+.hero .hero-actions {
+  flex-flow: row wrap;
+  align-items: center;
+  gap: 10px 12px;
+}
+.hero .hero-actions .button {
+  min-height: 46px;
+  max-width: 100%;
+  padding-inline: 19px;
+  font-family: inherit;
+}
+.hero .hero-how-button {
+  background: transparent;
+  border-color: var(--text-muted);
+  color: var(--text);
+}
+.hero .hero-how-button:hover {
+  background: var(--surface);
+  border-color: var(--gold);
+}
+.hero .hero-waitlist-note {
+  margin: 10px 0 0;
+  font-size: .76rem;
+  color: var(--text-soft);
+}
