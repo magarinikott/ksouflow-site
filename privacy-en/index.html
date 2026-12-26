@@ -27,11 +27,12 @@
         </nav>
       </header>
       <main class="legal-page">
-        <p class="eyebrow">version: December 8, 2026</p>
+        <p class="eyebrow">version: December 26, 2026</p>
         <h1>privacy policy</h1>
+        <p>We use account data and your questions to provide answers, save history, and keep the service working. You can request access to, correction of, or deletion of your data.</p>
         <p>
-          this policy explains how the KSOU FLOW app and website collect, use, store, and
-          deletes user data. The data controller and service owner is
+          This policy explains how the KSOU FLOW app and website collect, use, store, and
+          delete user data. The data controller and service owner is
           <strong>Individual Entrepreneur Ksenia Andreevna Soboleva</strong>,
           TIN 183208350170, OGRNIP 326169000229833. Privacy contact:<br />
           <a href="mailto:hello@ksouflow.tech">hello@ksouflow.tech</a>.
@@ -52,6 +53,7 @@
             <li>email address, optional display name, account ID, protected sign-in data and sessions;</li>
             <li>question text, reading type, cards, interpretations, recommendations, daily card and saved history;</li>
             <li>subscription, purchase and refund records, question balance, promotion and referral awards;</li>
+            <li>dates of your last activity in the app and the last time you opened the daily card;</li>
             <li>support requests, reply address and correspondence;</li>
             <li>IP address, request times, app version, device details, and technical request and error data needed for security and diagnostics.</li>
           </ul>
@@ -63,9 +65,16 @@
             <li>to register, sign in, restore and protect your account; the display name is optional and editable;</li>
             <li>to generate readings, the daily card and history, and provide paid features;</li>
             <li>to verify purchases and refunds and prevent duplicate bonus awards;</li>
+            <li>to compile app usage statistics and monitor service quality;</li>
             <li>to reply to support requests, prevent abuse and fix errors.</li>
           </ul>
           <p>The app does not request birth date, birth time or city. Please do not enter identity documents, health or intimate information, or other people's personal data in a question. We do not sell data or use advertising IDs. Processing supports the service and user agreement, legal obligations, and separate consent when required by law.</p>
+        </section>
+
+        <section>
+          <h2>app statistics</h2>
+          <p>To monitor how well the service works, we count how many people use the app and return to it, which reading categories they select and how often they open the daily card. We also count questions used, purchases, refunds and errors when generating answers.</p>
+          <p>The dates of your last activity and last daily card opening are linked to your account and deleted with it. Aggregate reports do not contain names, email addresses, account IDs, questions or answers.</p>
         </section>
 
         <section>
@@ -78,7 +87,7 @@
           <h2>service providers</h2>
           <ul>
             <li><strong>Timeweb Cloud, Moscow</strong> hosts the public website, our API, authentication, managed PostgreSQL database and backups. When you open the website, the host receives your IP address and technical browser details, but not your app questions or history;</li>
-            <li><strong>Selectel Token Factory</strong> runs a DeepSeek model on Selectel infrastructure in Russia. For a reading our API sends the question, reading type and card names; for a paid daily card it sends the date, card and necessary non-personal context. We do not add email, name or account ID, but a question can contain personal data if you enter it;</li>
+            <li><strong>Selectel Token Factory</strong> runs a DeepSeek model on Selectel infrastructure in Russia. For a reading our API sends the question, reading type and card names; for the daily card on paid plans it sends the date, card name and interpretation format, plus the lunar phase for extended interpretations. We do not add email, name or account ID, but a question can contain personal data if you enter it;</li>
             <li><strong>REG.RU</strong> delivers confirmation and password-reset emails and hosts the support mailbox;</li>
             <li><strong>RuStore</strong> processes purchases, subscriptions, renewals, cancellations, refunds and receipts.</li>
           </ul>
@@ -88,8 +97,8 @@
           <h2>advertising and payments</h2>
           <p>
             KSOU FLOW contains no advertising. Purchases and subscriptions use <strong>RuStore</strong>.
-            It receives the information needed for payment, renewals and receipts; we do not pass your
-            email in the optional <code>appUserEmail</code> parameter.
+            We send RuStore your KSOU FLOW account ID, product ID and order ID to process and verify your purchase.
+            We do not send RuStore the email address from your KSOU FLOW profile.
           </p>
           <p>
             KSOU FLOW receives the purchase ID, product, amount, status, subscription and refund dates,
@@ -100,37 +109,36 @@
 
         <section>
           <h2>retention and security</h2>
-          <p>
-            Account data, name, questions and history remain while the account exists and these features
-            are needed, and are removed on account deletion subject to the exceptions below. After
-            <strong>24 months</strong> without sign-in or use, we email a warning <strong>30 days</strong>
-            before planned deletion. Returning resets the clock. An active subscription, pending payment
-            or unresolved dispute suspends automatic deletion.
-          </p>
-          <p>Support requests and their REG.RU email copies are reviewed manually at least once a month and deleted no later than six months after the last correspondence, if the case is closed and there is no open dispute or other lawful reason to retain them. Erasure requests are reviewed outside the scheduled check. Protected markers derived from a normalized email with a secret key remain for up to 12 months after account deletion to prevent repeat welcome or promotional bonuses. Registration again is allowed; the marker can still be personal data.</p>
-          <p>Minimal operational purchase data — purchase ID, product, amount, status, dates and, if needed, a former account identifier — may be kept separately from a deleted profile for reconciliation, refunds and disputes for no more than 24 months after the paid period ends, a refund is completed or a dispute closes (for one-off purchases, after payment). An open dispute or unconfirmed subscription cancellation is reviewed until resolved. Tax and settlement documents that must actually be kept are held in a separate archive for the applicable statutory period; this is not a copy of the profile or the entire in-app purchase history. Automatic cleanup of eligible records in the live database runs at least every 28 days and removes them before their retention deadline; REG.RU email copies are reviewed manually as described above. Technical logs and physical backups follow the configured security and backup cycle; deletion from the live database does not immediately erase an existing backup, and restoration must not reactivate a deleted account. App–API traffic uses HTTPS and access is restricted by permissions.</p>
+          <p><strong>Account and history.</strong> We keep your profile, questions and answers while your account exists and the data is needed to provide the service. We remove them when you delete the account, subject to the exceptions below. The 10-reading limit on Free and Basic affects what you can view, not how long your history is stored.</p>
+          <p><strong>Inactive accounts.</strong> An account without purchases may be deleted for inactivity no earlier than 24 months after its last use and at least 30 days after we send an email warning. Returning to the app restarts the clock. Automatic deletion does not apply during an active subscription, pending payment or dispute.</p>
+          <p><strong>Support.</strong> We manually review requests and REG.RU email copies at least once a month. We keep them for up to 6 months after the last message if the case is closed and there is no dispute or other lawful reason to keep them. We handle deletion requests separately, without waiting for the scheduled review.</p>
+          <p><strong>Bonuses.</strong> We keep a protected marker derived from your email for up to 12 months after account deletion to prevent repeat welcome and promotional bonuses. This marker is personal data. You may register again.</p>
+          <p><strong>Purchases.</strong> For reconciliation, refunds and disputes, we may keep the purchase ID, product, amount, status, dates and, if needed, a former account ID separately from a deleted profile. We keep these records for up to 24 months from the latest applicable date: payment confirmation, the end of the paid period or a refund.</p>
+          <p>For an open dispute, an unconfirmed subscription cancellation or an unclear paid period end date, we retain only the necessary records and review the need to keep them until the issue is resolved. Closing a dispute does not by itself start a new two-year period. Tax and settlement documents are kept separately for the statutory period. This archive does not include a copy of the profile or the entire purchase history.</p>
+          <p><strong>Cleanup and security.</strong> Operational payment records are subject to review at least every 28 days and deletion by the retention deadline, except as described above. Technical logs and backups follow the configured retention cycle. Data does not disappear from existing backups immediately. Restoring a backup must not reactivate a deleted account. App–server traffic uses HTTPS and access is restricted by permissions.</p>
         </section>
 
         <section>
           <h2>account and data deletion</h2>
           <p>
-            delete your account in the app under <strong>profile → delete account</strong>,
+            Delete your account in the app under <strong>profile → delete account</strong>,
             or use the <a href="./delete-account-en.html">account deletion page</a>.
           </p>
           <p>
             After successful deletion, access ends and sessions are revoked. The profile, questions,
-            readings, history and balance are removed. If the operation fails, the app does not present
-            partial deletion as success. You cannot sign back in to the deleted account, and a late
+            readings, history and balance are removed. You cannot sign back in to the deleted account, and a late
             purchase or refund notification does not restore the profile. Exceptions for minimal payment
             records and the 12-month bonus marker are described above.
           </p>
-          <p>With an auto-renewing subscription you may turn off renewal and keep the account and access until the paid period ends, or turn off renewal and delete the account now after a separate warning about losing the remaining access. Deleting the account does not automatically refund a payment. We request cancellation through RuStore and verify its status. If cancellation cannot be confirmed, you may still delete the account in the app after a warning about possible further charges; you can also visit RuStore → Profile → Subscriptions or contact support.</p>
+          <p>With an active subscription, you can turn off renewal and continue using your account until the paid period ends. Deleting your account immediately forfeits the remaining access and question balance. The app asks you to confirm this separately. Deletion does not automatically refund your payment.</p>
+          <p>When you delete your account, we ask RuStore to stop renewal and check the result. If RuStore does not confirm cancellation, the app warns you about possible further charges. You may continue with deletion after the warning. Check your subscription under RuStore → Profile → Subscriptions.</p>
+          <p>If the app says your request is under review, your account has not yet been deleted. Contact <a href="mailto:hello@ksouflow.tech">hello@ksouflow.tech</a> to check its status.</p>
         </section>
 
         <section>
           <h2>rights and contact</h2>
           <p>
-            for access, correction, or deletion requests, contact
+            For access, correction, or deletion requests, contact
             <a href="mailto:hello@ksouflow.tech">hello@ksouflow.tech</a>.
             Never send your password or sign-in codes.
           </p>
