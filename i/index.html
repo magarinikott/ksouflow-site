@@ -7,8 +7,9 @@
     <title>приглашение в KSOU FLOW</title>
     <meta name="description" content="Приглашение в KSOU FLOW по личному коду." />
     <meta name="robots" content="noindex, nofollow" />
+    <meta name="referrer" content="no-referrer" />
     <meta property="og:title" content="тебя пригласили в KSOU FLOW" />
-    <meta property="og:description" content="Открой приложение и получи 3 дополнительных вопроса по коду подруги." />
+    <meta property="og:description" content="3 вопроса при первой регистрации и ещё 2 по коду подруги." />
     <meta property="og:image" content="https://ksouflow.tech/og-image.png?v=20261119-wine" />
     <link rel="icon" type="image/png" sizes="32x32" href="/assets/brand/favicon-32.png?v=1" />
     <link rel="apple-touch-icon" sizes="180x180" href="/assets/brand/apple-touch-icon.png?v=1" />
@@ -19,8 +20,13 @@
       .brand { color: #f3e3cb; font: 600 32px/1.1 Georgia, serif; letter-spacing: .04em; }
       h1 { margin: 24px 0 12px; font-size: 26px; line-height: 1.2; }
       p { margin: 0 0 16px; color: #c5a6bf; }
-      .code { margin: 24px 0 16px; padding: 12px; border: 1px solid #71364c; border-radius: 14px; color: #e6b65b; font-size: 22px; font-weight: 700; letter-spacing: .12em; text-align: center; }
+      .code { margin: 22px 0 16px; padding: 12px; border: 1px solid #71364c; border-radius: 14px; color: #e6b65b; font-size: clamp(16px, 5vw, 22px); font-weight: 700; letter-spacing: .1em; text-align: center; overflow-wrap: anywhere; user-select: all; -webkit-user-select: all; }
       .action { display: block; padding: 14px 18px; border-radius: 14px; background: #e8cdaa; color: #290a17; text-align: center; text-decoration: none; font-weight: 700; }
+      .install { margin-top: 12px; background: transparent; border: 1px solid #e8cdaa; color: #f3e3cb; }
+      .action:focus-visible { outline: 3px solid #e6b65b; outline-offset: 4px; }
+      .action:active { opacity: .82; }
+      @media (max-width: 380px) { body { padding: 16px; } main { padding: 24px 18px; } .brand { font-size: 27px; } }
+      [hidden] { display: none !important; }
       .hint { margin: 18px 0 0; font-size: 13px; }
       a:not(.action) { color: #f3e3cb; }
     </style>
@@ -29,20 +35,30 @@
     <main>
       <div class="brand">KSOU FLOW</div>
       <h1>тебя пригласили ✦</h1>
-      <p id="intro">открой приложение и получи 3 дополнительных вопроса по коду подруги.</p>
+      <p id="intro">при первой регистрации ты получишь 3 вопроса в подарок, а по коду подруги — ещё 2.</p>
       <div class="code" id="code" hidden></div>
       <a class="action" id="open-app" href="../">на главную</a>
-      <p class="hint" id="install-hint">если приложение ещё не установлено, сохрани код: его можно ввести при регистрации или в профиле.</p>
-      <p class="hint" id="hint">код можно применить в течение 72 часов после регистрации, до первой оплаты.</p>
+      <a class="action install" id="install-app" rel="noreferrer" hidden>установить из RuStore</a>
+      <p class="hint" id="install-hint">введи код при регистрации или в профиле в первые 72 часа после неё. важно успеть до первой покупки — подписки или пакета вопросов.</p>
+      <p class="hint" id="hint">на Free можно задать до 2 бесплатных вопросов в день, включая подарочные. пакеты можно купить и без подписки. на купленные вопросы дневной лимит не распространяется.</p>
+      <p class="hint"><a href="../terms.html#invite-bonus">как работают бонусы за приглашение</a></p>
     </main>
     <script>
-      const code = new URLSearchParams(location.search).get('ref')?.trim().toUpperCase() || '';
+      const refs = new URLSearchParams(location.search).getAll('ref');
+      const code = refs.length === 1 ? refs[0].trim().toUpperCase() : '';
       if (/^[A-Z0-9_-]{4,32}$/.test(code)) {
         document.getElementById('code').textContent = code;
         document.getElementById('code').hidden = false;
         const appLink = document.getElementById('open-app');
         appLink.href = `zvezdysadyskazali://invite?ref=${encodeURIComponent(code)}`;
         appLink.textContent = 'открыть приложение';
+        const installLink = document.getElementById('install-app');
+        // Enable only after KSOU FLOW is publicly installable in RuStore.
+        const publicInstallEnabled = false;
+        if (publicInstallEnabled && /^F[0-9A-F]{9}$/.test(code)) {
+          installLink.href = `https://www.rustore.ru/catalog/app/com.ksouflow.app?referrer=${encodeURIComponent(code)}`;
+          installLink.hidden = false;
+        }
       } else {
         document.getElementById('intro').textContent = 'в ссылке нет действительного кода приглашения. попроси подругу отправить ссылку ещё раз.';
         document.getElementById('install-hint').hidden = true;
